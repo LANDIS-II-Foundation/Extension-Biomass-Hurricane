@@ -47,7 +47,7 @@ namespace Landis.Extension.Hurricane
         double CoastalCenterX { get; set; }
         double CoastalCenterY { get; set; }
         double CoastalSlope { get; set; }
-        double LandFallSigma { get; set; }
+        double LandFallSigmaKm { get; set; }
         double StormDirectionMu { get; set; }
         double StormDirectionSigma { get; set; }
         Dictionary<string, Dictionary<double, Dictionary<double, double>>> WindSpeedMortalityProbabilities { get; set; }

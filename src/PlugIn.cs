@@ -40,7 +40,7 @@ namespace Landis.Extension.Hurricane
         public static double CoastalSlope;  //VERSION2
         public static Line CoastLine;
         public static Point CoastalCenter;
-        public static double LandFallSigma; //VERSION2
+        public static double LandFallSigmaKm; //VERSION2
         public static double StormDirectionMu;
         public static double StormDirectionSigma;
 
@@ -91,7 +91,7 @@ namespace Landis.Extension.Hurricane
             CoastalCenterX = parameters.CoastalCenterX * 1000;  // convert km to meters, VERSION2 
             CoastalCenterY = parameters.CoastalCenterY * 1000;  // convert km to meters, VERSION2 
             CoastalSlope = parameters.CoastalSlope;  //VERSION2
-            LandFallSigma = parameters.LandFallSigma; //VERSION2
+            LandFallSigmaKm = parameters.LandFallSigmaKm; //VERSION2
             StormDirectionMu = parameters.StormDirectionMu;
             StormDirectionSigma = parameters.StormDirectionSigma;
             HurricaneEvent.WindMortalityTable = new HurricaneWindMortalityTable(parameters.WindSpeedMortalityProbabilities);

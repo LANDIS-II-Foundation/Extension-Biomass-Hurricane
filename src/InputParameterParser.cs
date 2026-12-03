@@ -37,7 +37,7 @@ namespace Landis.Extension.Hurricane
 
         protected override IInputParameters Parse()
         {
-            var inputUnitsEnglish = "InputUnitsEnglish";
+            //var inputUnitsEnglish = "InputUnitsEnglish";
             var lowBoundLandfallWindSpeed = "LowBoundLandfallWindSpeed";
             var windSpeedVuln = "WindSpeedVulnerabilities";
             var map_names = "MapNames";
@@ -50,9 +50,9 @@ namespace Landis.Extension.Hurricane
             ReadVar(timestep);
             parameters.Timestep = timestep.Value;
 
-            InputVar<bool> iue = new InputVar<bool>("InputUnitsEnglish");
-            if (ReadOptionalVar(iue))
-                parameters.InputUnitsEnglish = iue.Value;
+            //InputVar<bool> iue = new InputVar<bool>("InputUnitsEnglish");
+            //if (ReadOptionalVar(iue))
+            //    parameters.InputUnitsEnglish = iue.Value;
 
             InputVar<int> hrs = new InputVar<int>("HurricaneRandomNumberSeed");
             if (ReadOptionalVar(hrs))
@@ -69,7 +69,7 @@ namespace Landis.Extension.Hurricane
             Dictionary<string, int> lineNumbers = new Dictionary<string, int>();
 
 
-            while (!AtEndOfInput && CurrentName != inputUnitsEnglish && CurrentName != lowBoundLandfallWindSpeed)
+            while (!AtEndOfInput && CurrentName != lowBoundLandfallWindSpeed)
             {
                 StringReader currentLine = new StringReader(CurrentLine);
 
@@ -98,17 +98,17 @@ namespace Landis.Extension.Hurricane
             ReadVar(cos);
             parameters.CoastalSlope = cos.Value;
 
-            InputVar<double> cox = new InputVar<double>("MeanStormIntersectionX");
+            InputVar<double> cox = new InputVar<double>("MeanLandfallIntersectionX");
             ReadVar(cox);
             parameters.CoastalCenterX = cox.Value;
 
-            InputVar<double> coy = new InputVar<double>("MeanStormIntersectionY");
+            InputVar<double> coy = new InputVar<double>("MeanLandfallIntersectionY");
             ReadVar(coy);
             parameters.CoastalCenterY = coy.Value;
 
-            InputVar<double> llstd = new InputVar<double>("LandfallSigma");
+            InputVar<double> llstd = new InputVar<double>("LandfallSigmaKm");
             ReadVar(llstd);
-            parameters.LandFallSigma = llstd.Value;
+            parameters.LandFallSigmaKm = llstd.Value;
 
             InputVar<double> stm = new InputVar<double>("StormDirectionMu");
             ReadVar(stm);
@@ -117,22 +117,6 @@ namespace Landis.Extension.Hurricane
             InputVar<double> sdstd = new InputVar<double>("StormDirectionSigma");
             ReadVar(sdstd);
             parameters.StormDirectionSigma = sdstd.Value;
-
-            //InputVar<double> cpl = new InputVar<double>("CenterPointLatitude");  //VERSION2
-            //ReadVar(cpl);
-            //parameters.CenterPointLatitude = cpl.Value;
-
-            //InputVar<int> cpdi = new InputVar<int>("CenterPointDistanceInland"); //VERSION2
-            //ReadVar(cpdi);
-            //parameters.CenterPointDistanceInland = cpdi.Value;
-
-            //InputVar<int> msd = new InputVar<int>("MeanStormDirection"); //VERSION2
-            //ReadVar(msd);
-            //parameters.StormDirectionMean = msd.Value;
-
-            //InputVar<int> mso = new InputVar<int>("MeanStormOffset"); //VERSION2
-            //ReadVar(mso);
-            //parameters.StormDirectionStdDev = mso.Value;
 
             InputVar<int> mws = new InputVar<int>("MinimumWindSpeedforDamage");  //VERSION2
             ReadVar(mws);

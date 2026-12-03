@@ -44,7 +44,7 @@ namespace Landis.Extension.Hurricane
         public double StormDirectionMu { get; set; }
         public double StormDirectionSigma { get; set; }
 
-        public double LandFallSigma { get; set; }
+        public double LandFallSigmaKm { get; set; }
 
         public double CoastalCenterX { get; set; }
         public double CoastalCenterY { get; set; }

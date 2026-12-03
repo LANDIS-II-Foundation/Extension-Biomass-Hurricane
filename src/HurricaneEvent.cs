@@ -63,7 +63,7 @@ namespace Landis.Extension.Hurricane
             {
                 // Landfall
                 PlugIn.HurricaneGeneratorNormal.Mu = 0.0;
-                PlugIn.HurricaneGeneratorNormal.Sigma = PlugIn.LandFallSigma;
+                PlugIn.HurricaneGeneratorNormal.Sigma = PlugIn.LandFallSigmaKm;
                 landfallDistanceFromCoastalCenterY = PlugIn.HurricaneGeneratorNormal.NextDouble();
 
                 // Storm track
@@ -75,7 +75,7 @@ namespace Landis.Extension.Hurricane
             {
                 // Landfall
                 PlugIn.ModelCore.NormalDistribution.Mu = 0.0;
-                PlugIn.ModelCore.NormalDistribution.Sigma = PlugIn.LandFallSigma;
+                PlugIn.ModelCore.NormalDistribution.Sigma = PlugIn.LandFallSigmaKm;
                 landfallDistanceFromCoastalCenterY = PlugIn.ModelCore.NormalDistribution.NextDouble();
 
                 // Storm track
