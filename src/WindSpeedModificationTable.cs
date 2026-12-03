@@ -50,8 +50,8 @@ namespace Landis.Extension.Hurricane
                 return fractionWindReduction;
             }
             set {
-                if (value < 0.0)
-                    throw new InputValueException(value.ToString(), "Value must be > 0");
+                if (value < 0.0 || value > 1.0)
+                    throw new InputValueException(value.ToString(), "Value must be between 0 and 1");
                 fractionWindReduction = value;
             }
         }

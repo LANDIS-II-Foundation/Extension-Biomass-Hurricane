@@ -8,7 +8,6 @@ namespace Landis.Extension.Hurricane
     public static class SiteVars
     {
         public static ISiteVar<Dictionary<int, int>> WindExposure;
-        public static ISiteVar<double> AgeRichness;
         public static ISiteVar<int> BiomassMortality;
 
         //---------------------------------------------------------------------
@@ -25,8 +24,6 @@ namespace Landis.Extension.Hurricane
             PlugIn.ModelCore.RegisterSiteVar(SiteVars.TimeOfLastEvent, "Hurricane.TimeOfLastEvent");
 
             Cohorts = PlugIn.ModelCore.GetSiteVar<SiteCohorts>("Succession.UniversalCohorts");
-
-            AgeRichness = PlugIn.ModelCore.GetSiteVar<double>("Output.AgeRichness");
 
             foreach (ActiveSite site in PlugIn.ModelCore.Landscape)
             {

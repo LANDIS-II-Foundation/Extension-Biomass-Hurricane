@@ -152,7 +152,7 @@ namespace Landis.Extension.Hurricane
                 double windSpeedReduction = CalculateWindReduction(site);
                 //PlugIn.ModelCore.UI.WriteLine("   ModifiedMaxSpeed={0}, StandWindReduction = {1}", SiteVars.WindSpeed[currentSite], windSpeedReduction);
 
-                SiteVars.WindSpeed[currentSite] *= windSpeedReduction;
+                SiteVars.WindSpeed[currentSite] *= (1.0 - windSpeedReduction);
 
                 if (SiteVars.WindSpeed[currentSite] > maximumWindSpeed)
                     maximumWindSpeed = SiteVars.WindSpeed[currentSite];
@@ -201,27 +201,40 @@ namespace Landis.Extension.Hurricane
 
         }
 
-        // The purpose of this function is to allow other outputs to influence wind speed.
-        // For example, AgeEvenness (0-100) is paired with a maximum that determines how much wind speed should be reduced.
+        // The purpose of this function is to allow stand structure to influence wind speed.
+        // The site's age richness selects the table row with the smallest RangeMaximum at or above it;
+        // above every RangeMaximum, the row with the largest one applies.
+        // Returns the fraction of wind speed removed (0 = no reduction).
         public double CalculateWindReduction(Site site)
         {
-            if (PlugIn.WindSpeedFractionReduction == null)
-                return 1.0;
-            //double priorWindSpeed = SiteVars.WindSpeed[site];
-            double rangeMax = SiteVars.AgeRichness[site]; //0.0;
-            double reduceFraction = 0.0;
+            if (PlugIn.WindSpeedFractionReduction == null || PlugIn.WindSpeedFractionReduction.Count == 0)
+                return 0.0;
+            double ageRichness = GetAgeRichness(site);
+            IWindSpeedModificationTable bin = null;     // smallest RangeMaximum >= ageRichness
+            IWindSpeedModificationTable topBin = null;  // largest RangeMaximum
 
             foreach (IWindSpeedModificationTable wsr in PlugIn.WindSpeedFractionReduction)
             {
-                if (wsr.RangeMaximum > rangeMax)
-                {
-                    reduceFraction = wsr.FractionWindReduction;
-                    rangeMax = wsr.RangeMaximum;
-                }
-
+                if (wsr.RangeMaximum >= ageRichness && (bin == null || wsr.RangeMaximum < bin.RangeMaximum))
+                    bin = wsr;
+                if (topBin == null || wsr.RangeMaximum > topBin.RangeMaximum)
+                    topBin = wsr;
             }
 
+            double reduceFraction = (bin ?? topBin).FractionWindReduction;
             return reduceFraction;
+        }
+
+        // Number of distinct cohort ages on the site, as Output Cohort Statistics computes RICH.
+        private static int GetAgeRichness(Site site)
+        {
+            if (SiteVars.Cohorts[site] == null)
+                return 0;
+            var ages = new System.Collections.Generic.HashSet<int>();
+            foreach (ISpeciesCohorts speciesCohorts in SiteVars.Cohorts[site])
+                foreach (ICohort cohort in speciesCohorts)
+                    ages.Add(cohort.Data.Age);
+            return ages.Count;
         }
 
 
