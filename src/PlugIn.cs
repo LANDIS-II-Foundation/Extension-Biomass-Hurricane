@@ -28,7 +28,7 @@ namespace Landis.Extension.Hurricane
         public static Troschuetz.Random.Generators.MT19937Generator HurricaneGeneratorMortality = new Troschuetz.Random.Generators.MT19937Generator();
 
         public static List<int> WindExposures;
-        public static List<IWindSpeedModificationTable> WindSpeedReductions;
+        public static List<IWindSpeedModificationTable> WindSpeedFractionReduction;
 
         private string mapNameTemplate;
         private IInputParameters parameters;
@@ -136,7 +136,7 @@ namespace Landis.Extension.Hurricane
 
             LoadWindExposureData();  
 
-            WindSpeedReductions = parameters.WindSpeedModificationTable;
+            WindSpeedFractionReduction = parameters.WindSpeedModificationTable;
 
         }
 

@@ -205,19 +205,23 @@ namespace Landis.Extension.Hurricane
         // For example, AgeEvenness (0-100) is paired with a maximum that determines how much wind speed should be reduced.
         public double CalculateWindReduction(Site site)
         {
-            if (PlugIn.WindSpeedReductions == null)
+            if (PlugIn.WindSpeedFractionReduction == null)
                 return 1.0;
-            double priorWindSpeed = SiteVars.WindSpeed[site];
-            double rangeMax = 0.0;
-            double reduction = 0.0;
+            //double priorWindSpeed = SiteVars.WindSpeed[site];
+            double rangeMax = SiteVars.AgeRichness[site]; //0.0;
+            double reduceFraction = 0.0;
 
-            foreach (IWindSpeedModificationTable wsr in PlugIn.WindSpeedReductions)
+            foreach (IWindSpeedModificationTable wsr in PlugIn.WindSpeedFractionReduction)
             {
                 if (wsr.RangeMaximum > rangeMax)
-                    reduction = wsr.FractionWindReduction;
+                {
+                    reduceFraction = wsr.FractionWindReduction;
+                    rangeMax = wsr.RangeMaximum;
+                }
+
             }
 
-            return reduction;
+            return reduceFraction;
         }
 
 
