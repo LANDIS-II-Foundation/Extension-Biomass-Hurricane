@@ -2,7 +2,6 @@ LandisData  "Hurricane"
 
 Timestep  1
 
-InputUnitsEnglish N
 
 HurricaneRandomNumberSeed 1974
 
@@ -31,10 +30,10 @@ HighBoundLandfallWindSpeed  161 << kmh  Values greater are truncated.
 
 CoastalSlope -0.903 << relative to the larger landscape
 
-MeanStormIntersectionX 417.618
-MeanStormIntersectionY 105.420
+MeanLandfallIntersectionX 417.618
+MeanLandfallIntersectionY 105.420
 
-LandfallSigma 1 << the variance of landfalls, assuming a mean location as indicated above
+LandfallSigmaKm 1 << standard deviation of landfall position along the coast (km)
 
 StormDirectionMu 204.4397 << average direction
 StormDirectionSigma 71.06188 << variation
